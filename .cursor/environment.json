@@ -1,0 +1,4 @@
+{
+  "name": "AI Security Dashboard 2026",
+  "install": "[ ! -f /agent/repos/AI-Security-Dashboard-2026/.cursor/install.sh ] || bash /agent/repos/AI-Security-Dashboard-2026/.cursor/install.sh"
+}
