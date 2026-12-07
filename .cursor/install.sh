@@ -3,27 +3,49 @@
 # Runs from /agent after checkout. Safe to run more than once.
 set -euo pipefail
 
+link_into_usr_local() {
+  local source_path="$1"
+  local name
+  name="$(basename "$source_path")"
+  if [ ! -e "/usr/local/bin/${name}" ]; then
+    sudo ln -sfn "$source_path" "/usr/local/bin/${name}"
+  fi
+}
+
 PROD_REQ="/agent/repos/AI-Productivity-SaaS-2026/requirements.txt"
 if [ -f "$PROD_REQ" ]; then
   python3 -m pip install --user --disable-pip-version-check -r "$PROD_REQ"
+  python3 -c 'import importlib.metadata as metadata; import flask, openai, pandas; print("deps", metadata.version("flask"), metadata.version("openai"), metadata.version("pandas"))'
+
+  if [ -d "${HOME}/.local/bin" ]; then
+    shopt -s nullglob
+    for cmd in "${HOME}/.local/bin"/*; do
+      if [ -x "$cmd" ] && [ ! -d "$cmd" ]; then
+        link_into_usr_local "$cmd"
+      fi
+    done
+    shopt -u nullglob
+  fi
 fi
 
-# Node ships through nvm on the default image and is loaded from ~/.bashrc.
-# Put it on the default PATH so shells that skip rc files can run the dashboard.
 if [ ! -x /usr/local/bin/node ] && [ -d "${HOME}/.nvm/versions/node" ]; then
-  nvm_node="$(ls -d "${HOME}/.nvm/versions/node/"*/bin/node 2>/dev/null | sort -V | tail -n 1 || true)"
-  if [ -n "${nvm_node}" ] && [ -x "${nvm_node}" ]; then
-    bin_dir="$(dirname "${nvm_node}")"
-    sudo ln -sfn "${nvm_node}" /usr/local/bin/node
-    if [ -x "${bin_dir}/npm" ]; then
-      sudo ln -sfn "${bin_dir}/npm" /usr/local/bin/npm
-    fi
-    if [ -x "${bin_dir}/npx" ]; then
-      sudo ln -sfn "${bin_dir}/npx" /usr/local/bin/npx
+  shopt -s nullglob
+  nvm_nodes=("${HOME}/.nvm/versions/node/"*/bin/node)
+  shopt -u nullglob
+  if [ "${#nvm_nodes[@]}" -gt 0 ]; then
+    nvm_node="$(printf '%s\n' "${nvm_nodes[@]}" | sort -V | tail -n 1)"
+    if [ -x "$nvm_node" ]; then
+      bin_dir="$(dirname "$nvm_node")"
+      link_into_usr_local "$nvm_node"
+      if [ -x "${bin_dir}/npm" ]; then
+        link_into_usr_local "${bin_dir}/npm"
+      fi
+      if [ -x "${bin_dir}/npx" ]; then
+        link_into_usr_local "${bin_dir}/npx"
+      fi
     fi
   fi
 fi
 
 command -v python3 >/dev/null
 command -v node >/dev/null
-python3 -c 'import importlib.metadata as metadata; import flask, openai, pandas; print("deps", metadata.version("flask"), metadata.version("openai"), metadata.version("pandas"))'

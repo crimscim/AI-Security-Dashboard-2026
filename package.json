@@ -1,0 +1,14 @@
+{
+  "name": "ai-security-dashboard-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live monitoring entrypoint for the 2026 AI security dashboard.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
