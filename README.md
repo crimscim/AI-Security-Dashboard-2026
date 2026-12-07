@@ -1,24 +1,25 @@
 # AI-Security-Dashboard-2026
 
-**Real-time AI Security Monitoring Dashboard for 2026**
+Real-time AI security monitoring entrypoint.
 
-Monitor all your accounts, repos, and devices in one beautiful dashboard.
+Running the program prints the live-monitoring status and performs one threat update.
 
-## Features
-- Live threat feed from GrokSec + other scanners
-- GitHub security alerts integration
-- Email & account breach monitoring
-- Web3 wallet security score
-- Beautiful React/Next.js UI
-- Mobile responsive
+## Run
 
-## Quick Start
 ```bash
-npm install
-npm run dev
+node app.js
 ```
 
-## Perfect for 2026
-With rising AI attacks and crypto hacks, this dashboard keeps you safe and informed.
+The same command is available through npm:
 
-Created by crimscim | 2026
+```bash
+npm start
+```
+
+## Test
+
+```bash
+npm test
+```
+
+Requires Node.js 22 or newer. The program has no third-party dependencies.
