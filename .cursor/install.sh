@@ -12,11 +12,7 @@ link_into_usr_local() {
   fi
 }
 
-PROD_REQ="/agent/repos/AI-Productivity-SaaS-2026/requirements.txt"
-if [ -f "$PROD_REQ" ]; then
-  python3 -m pip install --user --disable-pip-version-check -r "$PROD_REQ"
-  python3 -c 'import importlib.metadata as metadata; import flask, openai, pandas; print("deps", metadata.version("flask"), metadata.version("openai"), metadata.version("pandas"))'
-
+link_user_bin() {
   if [ -d "${HOME}/.local/bin" ]; then
     shopt -s nullglob
     for cmd in "${HOME}/.local/bin"/*; do
@@ -26,7 +22,19 @@ if [ -f "$PROD_REQ" ]; then
     done
     shopt -u nullglob
   fi
+}
+
+# Both Python repos run `python3 -m pytest`. Productivity also lists
+# planned runtime packages; the current apps do not import them.
+python3 -m pip install --user --disable-pip-version-check pytest
+
+PROD_REQ="/agent/repos/AI-Productivity-SaaS-2026/requirements.txt"
+if [ -f "$PROD_REQ" ]; then
+  python3 -m pip install --user --disable-pip-version-check -r "$PROD_REQ"
+  python3 -c 'import importlib.metadata as metadata; import flask, openai, pandas; print("deps", metadata.version("flask"), metadata.version("openai"), metadata.version("pandas"))'
 fi
+
+link_user_bin
 
 if [ ! -x /usr/local/bin/node ] && [ -d "${HOME}/.nvm/versions/node" ]; then
   shopt -s nullglob
@@ -49,3 +57,5 @@ fi
 
 command -v python3 >/dev/null
 command -v node >/dev/null
+python3 -m pytest --version
+node -e 'const major = Number(process.versions.node.split(".")[0]); if (!(major >= 22)) { console.error("Node.js " + process.versions.node + " is below 22"); process.exit(1); } console.log("node", process.versions.node);'
