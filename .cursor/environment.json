@@ -1,4 +1,5 @@
 {
   "name": "AI Security Dashboard 2026",
-  "install": "[ ! -f /agent/repos/AI-Security-Dashboard-2026/.cursor/install.sh ] || bash /agent/repos/AI-Security-Dashboard-2026/.cursor/install.sh"
+  "install": "[ ! -f /agent/repos/AI-Security-Dashboard-2026/.cursor/install.sh ] || bash /agent/repos/AI-Security-Dashboard-2026/.cursor/install.sh",
+  "start": "[ ! -f /agent/repos/AI-Security-Dashboard-2026/.cursor/start.sh ] || bash /agent/repos/AI-Security-Dashboard-2026/.cursor/start.sh"
 }

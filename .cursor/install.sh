@@ -16,16 +16,21 @@ PROD_REQ="/agent/repos/AI-Productivity-SaaS-2026/requirements.txt"
 if [ -f "$PROD_REQ" ]; then
   python3 -m pip install --user --disable-pip-version-check -r "$PROD_REQ"
   python3 -c 'import importlib.metadata as metadata; import flask, openai, pandas; print("deps", metadata.version("flask"), metadata.version("openai"), metadata.version("pandas"))'
+fi
 
-  if [ -d "${HOME}/.local/bin" ]; then
-    shopt -s nullglob
-    for cmd in "${HOME}/.local/bin"/*; do
-      if [ -x "$cmd" ] && [ ! -d "$cmd" ]; then
-        link_into_usr_local "$cmd"
-      fi
-    done
-    shopt -u nullglob
-  fi
+# Both Python repositories run `python -m pytest` in CI. Install the runner
+# even when the productivity requirements file is absent.
+python3 -m pip install --user --disable-pip-version-check pytest
+python3 -c 'import importlib.metadata as metadata; import pytest; print("pytest", metadata.version("pytest"))'
+
+if [ -d "${HOME}/.local/bin" ]; then
+  shopt -s nullglob
+  for cmd in "${HOME}/.local/bin"/*; do
+    if [ -x "$cmd" ] && [ ! -d "$cmd" ]; then
+      link_into_usr_local "$cmd"
+    fi
+  done
+  shopt -u nullglob
 fi
 
 if [ ! -x /usr/local/bin/node ] && [ -d "${HOME}/.nvm/versions/node" ]; then
@@ -49,3 +54,4 @@ fi
 
 command -v python3 >/dev/null
 command -v node >/dev/null
+node -e 'const major = Number(process.versions.node.split(".")[0]); if (!(major >= 22)) { console.error("Node.js 22 or newer is required, found " + process.versions.node); process.exit(1); } console.log("node", process.versions.node);'
