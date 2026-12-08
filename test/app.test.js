@@ -6,6 +6,17 @@ const path = require('node:path');
 const test = require('node:test');
 
 const app = require('../app.js');
+const status = require('../status.json');
+
+test('the phone page reads the same status the program prints', () => {
+  assert.deepEqual(app.run(), {
+    statusLine: status.statusLine,
+    update: {
+      status: status.update.status,
+      message: status.update.message,
+    },
+  });
+});
 
 test('updateThreats reports an active update', () => {
   const update = app.updateThreats();

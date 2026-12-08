@@ -1,17 +1,17 @@
 'use strict';
 
-const STATUS_LINE = 'AI Security Dashboard 2026 - Live monitoring active';
+const payload = require('./status.json');
 
 function updateThreats() {
   return {
-    status: 'active',
-    message: 'Updating live threats...',
+    status: payload.update.status,
+    message: payload.update.message,
   };
 }
 
 function run() {
   return {
-    statusLine: STATUS_LINE,
+    statusLine: payload.statusLine,
     update: updateThreats(),
   };
 }
