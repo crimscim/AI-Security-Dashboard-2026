@@ -23,3 +23,7 @@ npm test
 ```
 
 Requires Node.js 22 or newer. The program has no third-party dependencies.
+
+## On iPhone
+
+Open `index.html` in Safari. The page shows the same status the program prints. In Safari, use Share and then Add to Home Screen. The page uses the safe areas of the phone and works as a standalone web app.

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nb" translate="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sikkerhet">
+    <meta name="theme-color" content="#000000">
+    <meta name="google" content="notranslate">
+    <title>Sikkerhet</title>
+    <link rel="icon" href="icon-180.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">AI Security 2026</p>
+        <div class="title-row">
+          <h1>Sikkerhet</h1>
+          <p class="live" id="live" hidden><span class="dot" aria-hidden="true"></span> Aktiv</p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="watch-heading">
+        <h2 id="watch-heading">Overvåking</h2>
+        <p class="reading" id="status-line">Henter status…</p>
+      </section>
+
+      <section class="card" aria-labelledby="update-heading">
+        <h2 id="update-heading">Trusseloppdatering</h2>
+        <p class="reading" id="update-message">Henter oppdatering…</p>
+        <p class="meta" id="updated-at"></p>
+      </section>
+
+      <p class="error" id="error" hidden role="alert"></p>
+
+      <button type="button" id="refresh">Oppdater</button>
+    </main>
+    <script src="client.js"></script>
+  </body>
+</html>
