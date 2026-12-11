@@ -26,4 +26,12 @@ Requires Node.js 22 or newer. The program has no third-party dependencies.
 
 ## On iPhone
 
-Open `index.html` in Safari. The page shows the same status the program prints. In Safari, use Share and then Add to Home Screen. The page uses the safe areas of the phone and works as a standalone web app.
+Open `index.html` in Safari, served over HTTP so the status file can load. The page shows the same status the program prints. In Safari, use Share and then Add to Home Screen. The page uses the safe areas of the phone and works as a standalone web app.
+
+The same page has the course Cybersikkerhet fra scratch, priced at 60 kr. Oversikt keeps the live status. Kurs is the introductory course plus Kali Linux, one tool per chapter. Læreplan reorders, hides and adds chapters. The price stays 60 kr. A purchase is stored in the browser only; card and Vipps are not connected.
+
+From the repo root:
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1
+```
