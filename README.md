@@ -33,5 +33,7 @@ The same page has the course Cybersikkerhet fra scratch, priced at 60 kr. Oversi
 From the repo root:
 
 ```bash
-python3 -m http.server 8080 --bind 127.0.0.1
+npm run serve
 ```
+
+That serves the phone page on `http://127.0.0.1:8080/`. The same static files are what Cursor publishes as the cloud app.
