@@ -118,7 +118,7 @@
   function heading(text, kicker) {
     title.textContent = text;
     eyebrow.textContent = kicker;
-    document.title = text + ' · Sikkerhet';
+    document.title = text === 'Sikkerhet' ? 'Sikkerhet' : text + ' · Sikkerhet';
   }
 
   function priceBlock() {
