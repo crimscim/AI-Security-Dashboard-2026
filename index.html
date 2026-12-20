@@ -18,13 +18,20 @@
   <body>
     <main>
       <header>
-        <p class="eyebrow">AI Security 2026</p>
+        <p class="eyebrow" id="eyebrow">AI Security 2026</p>
         <div class="title-row">
-          <h1>Sikkerhet</h1>
+          <h1 id="page-title" tabindex="-1">Sikkerhet</h1>
           <p class="live" id="live" hidden><span class="dot" aria-hidden="true"></span> Aktiv</p>
         </div>
       </header>
 
+    <nav class="segments" aria-label="Hovedvalg">
+      <button type="button" id="tab-overview" aria-controls="view-overview">Oversikt</button>
+      <button type="button" id="tab-course" aria-controls="view-course">Kurs</button>
+      <button type="button" id="tab-plan" aria-controls="view-plan">Læreplan</button>
+    </nav>
+
+    <div id="view-overview">
       <section class="card" aria-labelledby="watch-heading">
         <h2 id="watch-heading">Overvåking</h2>
         <p class="reading" id="status-line">Henter status…</p>
@@ -36,10 +43,27 @@
         <p class="meta" id="updated-at"></p>
       </section>
 
+      <section class="card" aria-labelledby="course-entry-heading">
+        <h2 id="course-entry-heading">Kurs</h2>
+        <p class="reading">Cybersikkerhet fra scratch</p>
+        <p class="meta" id="course-entry-meta">60 kr</p>
+      </section>
+
+      <button type="button" id="open-course">Åpne kurset</button>
+
       <p class="error" id="error" hidden role="alert"></p>
 
       <button type="button" id="refresh">Oppdater</button>
-    </main>
-    <script src="client.js"></script>
+    </div>
+
+    <div id="view-course" hidden></div>
+    <div id="view-plan" hidden></div>
+  </main>
+  <script src="course/kali.js"></script>
+  <script src="course/catalog.js"></script>
+  <script src="course/plan.js"></script>
+  <script src="course/store.js"></script>
+  <script src="client.js"></script>
+  <script src="course/ui.js"></script>
   </body>
 </html>
